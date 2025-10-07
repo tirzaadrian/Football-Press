@@ -1,0 +1,534 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #d9d9d9;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #111;
+  color: white;
+}
+
+header .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header .logo span {
+  color: #ffffff;
+}
+
+/* Logo di sebelah tulisan FootballPress */
+header .logo img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* --- Search Bar dengan ikon --- */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 3px;
+  padding: 0 5px;
+  border: 1px solid #ccc;
+  width: 230px; /* sesuaikan panjang sesuai gambar */
+  height: 26px;
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 5px;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.search-bar input::placeholder {
+  color: #aaa;
+  font-style: normal;
+}
+
+.search-bar .search-icon {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Layout utama */
+main {
+  flex: 1;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 30px;
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.card h2 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.card span {
+  font-weight: normal;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Hasil pertandingan */
+.match {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: #fafafa;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.match:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  background-color: #fff;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 40%;
+}
+
+.team img {
+  width: 35px;
+  height: 35px;
+}
+
+.score {
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-align: center;
+  width: 15%;
+}
+
+/* Klasemen */
+.klasemen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* 🔥 dari 'center' jadi 'flex-start' supaya rata kiri */
+}
+
+table {
+  width: 80%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+th, td {
+  padding: 10px;
+}
+
+th {
+  background: #333;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background: #f3f3f3;
+}
+
+td img {
+  width: 25px;
+  height: 25px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Kolom Klub rata kiri */
+.klasemen table th:nth-child(2),
+.klasemen table td:nth-child(2) {
+  text-align: left;
+  padding-left: 14px;
+}
+
+/* Pemimpin statistik */
+.player {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+  gap: 10px;
+  background: #f8f8f8;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.player img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Footer */
+footer {
+  background: #111;
+  color: white;
+  font-size: 0.9rem;
+  margin-top: auto;
+  padding: 15px 20px;
+}
+
+/* --- Footer logo sejajar --- */
+.footer-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-content p {
+  margin: 0;
+  display: inline-block;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.footer-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+  .container {
+    padding: 20px;
+  }
+
+  .match {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .team {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .score {
+    width: auto;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+/* ======================
+   REGISTER PAGE STYLE
+====================== */
+.auth-page {
+  background-color: #d9d9d9;
+}
+
+/* Form container */
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+}
+
+/* Register form */
+.register-form {
+  background: #e0e0e0;
+  padding: 40px 50px;
+  border-radius: 10px;
+  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.register-form h2 {
+  text-align: left;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+/* Input box dengan ikon */
+.input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-box img {
+  position: absolute;
+  left: 10px;
+  width: 22px;
+  height: 22px;
+  opacity: 0.7;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 10px 10px 10px 40px;
+  border: none;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+  outline: none;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Tombol Register */
+.btn-register {
+  margin-top: 10px;
+  background: #000;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-register:hover {
+  background: #333;
+}
+
+/* Text bawah form */
+.register-form p {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.register-form a {
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.register-form a:hover {
+  text-decoration: underline;
+}
+
+/* --- Search Bar dengan ikon --- */
+.search-bar {
+  position: relative;
+  width: 280px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 6px 35px 6px 10px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+}
+
+.search-bar .search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  opacity: 0.7;
+  cursor: pointer;
+}
+footer {
+  background: #111;
+  color: white;
+  font-size: 0.9rem;
+  margin-top: auto;
+  padding: 15px 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: center; /* agar teks di tengah */
+  align-items: center;
+  text-align: center; /* agar teks di tengah juga */
+}
+/* ======================
+   LOGIN PAGE STYLE
+====================== */
+.login-form {
+  background: #e0e0e0;
+  padding: 40px 50px;
+  border-radius: 10px;
+  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-form h2 {
+  text-align: left;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.login-form .input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-form .input-box img {
+  position: absolute;
+  left: 10px;
+  width: 22px;
+  height: 22px;
+  opacity: 0.7;
+}
+
+.login-form .input-box input {
+  width: 100%;
+  padding: 10px 10px 10px 40px;
+  border: none;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+  outline: none;
+  font-family: "Poppins", sans-serif;
+}
+
+.login-form .forgot {
+  text-align: right;
+  font-size: 0.85rem;
+  color: #333;
+  text-decoration: none;
+  margin-top: -5px;
+}
+
+.login-form .forgot:hover {
+  text-decoration: underline;
+}
+
+.login-form button {
+  margin-top: 10px;
+  background: #000;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.login-form button:hover {
+  background: #333;
+}
+
+.login-form p {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.login-form a {
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-form a:hover {
+  text-decoration: underline;
+}
+.logo-img {
+  width: 30px;
+  height: 30px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Gambar tim di hasil pertandingan */
+.team-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+}
+
+/* Gambar kecil di tabel klasemen */
+.table-logo {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* Gambar pemain di statistik */
+.player-photo {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+/* Gambar highlight */
+.highlight-img {
+  width: 90px;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+}

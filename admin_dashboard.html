@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Football Press Admin</title>
+  <link rel="stylesheet" href="css/admin_footballPress.css" />
+  <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo-details">
+      <i class='bx bx-football'></i>
+      <span class="logo_name">Football Press</span>
+    </div>
+    <ul class="nav-links">
+      <li>
+        <a href="#" class="active">
+          <i class='bx bx-grid-alt'></i>
+          <span class="links_name">Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="club/club.html">
+          <i class='bx bx-group'></i>
+          <span class="links_name">Data Klub</span>
+        </a>
+      </li>
+      <li>
+        <a href="player/player.html">
+          <i class='bx bx-user'></i>
+          <span class="links_name">Data Pemain</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <i class='bx bx-log-out'></i>
+          <span class="links_name">Logout</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <section class="home-section">
+    <nav>
+      <div class="sidebar-button">
+        <i class='bx bx-menu sidebarBtn'></i>
+      </div>
+      <div class="profile-details">
+        <span class="admin_name">Admin Football Press</span>
+      </div>
+    </nav>
+
+    <div class="home-content">
+      <h1>Selamat Datang di Dashboard Admin</h1>
+    </div>
+  </section>
+
+  <script>
+    let sidebar = document.querySelector(".sidebar");
+    let sidebarBtn = document.querySelector(".sidebarBtn");
+    sidebarBtn.onclick = function () {
+      sidebar.classList.toggle("active");
+      if (sidebar.classList.contains("active")) {
+        sidebarBtn.classList.replace("bx-menu", "bx-menu-alt-right");
+      } else sidebarBtn.classList.replace("bx-menu-alt-right", "bx-menu");
+    };
+  </script>
+</body>
+</html>

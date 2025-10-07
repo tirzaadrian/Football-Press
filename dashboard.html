@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Football Press</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="ICON/Bola.png" alt="Logo" class="logo-img" />
+      Football<span>Press</span>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Topik apa yang anda cari?" />
+      <img src="ICON/image 1.png" alt="search" class="search-icon" />
+    </div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard">
+    <!-- Bagian atas: hasil pertandingan -->
+    <section class="match-result card">
+      <h3>Hasil pertandingan - Liga Spanyol</h3>
+
+      <div class="match">
+        <p>FT | Jum, 26/9</p>
+        <div class="team">
+          <img src="CLUB/Real Oviedo.png" alt="Real Oviedo" class="team-logo" />
+          <span>Real Oviedo</span>
+        </div>
+        <span class="score">1</span>
+
+        <div class="team">
+          <img src="CLUB/FC Barca.png" alt="FC Barcelona" class="team-logo" />
+          <span>FC Barcelona</span>
+        </div>
+        <span class="score">3</span>
+      </div>
+
+      <div class="match">
+        <p>FT | Jum, 27/9</p>
+        <div class="team">
+          <img src="CLUB/Atletico.png" alt="Atletico Madrid" class="team-logo" />
+          <span>Atletico Madrid</span>
+        </div>
+        <span class="score">5</span>
+
+        <div class="team">
+          <img src="CLUB/image-removebg-preview (5).png" alt="Real Madrid" class="team-logo" />
+          <span>Real Madrid</span>
+        </div>
+        <span class="score">2</span>
+      </div>
+    </section>
+
+    <!-- Bagian bawah: 3 kolom sejajar -->
+    <section class="dashboard-grid">
+      <!-- Klasemen -->
+      <div class="card klasemen">
+  <h3>Klasemen - Liga Spanyol</h3>
+  <table>
+    <tr>
+      <th>#</th>
+      <th>Klub</th>
+      <th>T</th>
+      <th>M</th>
+      <th>S</th>
+      <th>K</th>
+      <th>Poin</th>
+    </tr>
+    <tr>
+      <td>1.</td>
+      <td><img src="CLUB/FC Barca.png" class="table-logo" />FC Barcelona</td>
+      <td>7</td><td>6</td><td>0</td><td>1</td><td>18</td>
+    </tr>
+    <tr>
+      <td>2.</td>
+      <td><img src="CLUB/image-removebg-preview (5).png" class="table-logo" />Real Madrid</td>
+      <td>7</td><td>5</td><td>1</td><td>1</td><td>16</td>
+    </tr>
+    <tr>
+      <td>3.</td>
+      <td><img src="CLUB/Atletico.png" class="table-logo" />Atletico Madrid</td>
+      <td>7</td><td>5</td><td>1</td><td>1</td><td>16</td>
+    </tr>
+  </table>
+</div>
+
+
+      <!-- Pemimpin Statistik -->
+      <div class="card statistik">
+        <h3>Pemimpin Statistik</h3>
+        <div class="player">
+          <img src="PLAYER/Mbappe.png" alt="Kylian Mbappe" class="player-photo" />
+          <p>1. Kylian Mbappe</p>
+        </div>
+        <div class="player">
+          <img src="PLAYER/Julian Alvarez.png" alt="Julian Alvarez" class="player-photo" />
+          <p>2. Julian Alvarez</p>
+        </div>
+        <div class="player">
+          <img src="PLAYER/Etta Yong.png" alt="Etta Eyong" class="player-photo" />
+          <p>3. Etta Eyong</p>
+        </div>
+      </div>
+
+      <!-- Highlight -->
+      <div class="card highlight">
+        <h3>Highlight</h3>
+        <div class="highlight-item">
+          <img src="HIGHTLIGHT/Highlight Atletico.png" alt="Highlight 1" class="highlight-img" />
+          <p>Sekian lama tak cetak gol kini kembali bersinar!</p>
+        </div>
+        <div class="highlight-item">
+          <img src="HIGHTLIGHT/Super Big Match FCB vs PSG.png" alt="Highlight 2" class="highlight-img" />
+          <p>Super Big match mempertemukan klub besar!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>Kontak | Media Sosial | © 2025 Football Update</p>
+    </div>
+  </footer>
+</body>
+</html>

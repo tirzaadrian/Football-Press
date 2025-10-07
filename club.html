@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Data Klub | Football Press</title>
+  <link rel="stylesheet" href="css/admin_footballPress.css" />
+  <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo-details">
+      <i class='bx bx-football'></i>
+      <span class="logo_name">Football Press</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="dashboard.html"><i class='bx bx-grid-alt'></i><span class="links_name">Dashboard</span></a></li>
+      <li><a href="club.html" class="active"><i class='bx bx-group'></i><span class="links_name">Data Klub</span></a></li>
+      <li><a href="player.html"><i class='bx bx-user'></i><span class="links_name">Data Pemain</span></a></li>
+    </ul>
+  </div>
+
+  <section class="home-section">
+    <nav>
+      <div class="sidebar-button"><i class='bx bx-menu sidebarBtn'></i></div>
+      <div class="profile-details"><span class="admin_name">Admin Football Press</span></div>
+    </nav>
+
+    <div class="home-content">
+      <h3>Data Klub</h3>
+      <button type="button" class="btn btn-tambah"><a href="club-entry.html">Tambah Klub</a></button>
+      <table class="table-data">
+        <thead>
+          <tr>
+            <th>Logo</th>
+            <th>Nama Klub</th>
+            <th>Negara</th>
+            <th>Liga</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><img src="CLUB/FC Barca.png" width="60" /></td>
+            <td>Barcelona</td>
+            <td>Spanyol</td>
+            <td>La Liga</td>
+            <td>
+              <button class="btn-edit">Edit</button>
+              <button class="btn-delete">Hapus</button>
+            </td>
+          </tr>
+          <tr>
+            <td><img src="CLUB/image-removebg-preview (5).png" width="60" /></td>
+            <td>Real Madrid</td>
+            <td>Spanyol</td>
+            <td>La Liga</td>
+            <td>
+              <button class="btn-edit">Edit</button>
+              <button class="btn-delete">Hapus</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</body>
+</html>
