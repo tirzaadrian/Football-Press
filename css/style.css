@@ -1,21 +1,48 @@
-body {
+/* ====== VARIABLES & RESET ====== */
+:root {
+  --primary-color: #111;
+  --secondary-color: #fff;
+  --accent-color: #667eea;
+  --text-light: #222;
+  --text-dark: #f5f5f5;
+  --bg-light: #d9d9d9;
+  --bg-dark: #1f1f1f;
+  --card-light: #fff;
+  --card-dark: #2a2a2a;
+  --transition: all 0.3s ease;
+}
+
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
   font-family: "Poppins", sans-serif;
-  background-color: #d9d9d9;
-  color: #222;
+  background-color: var(--bg-light);
+  color: var(--text-light);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  transition: var(--transition);
 }
 
-/* Header */
+/* ====== DARK MODE ====== */
+body.dark-mode {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* ====== HEADER ====== */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 15px 40px;
-  background: #111;
-  color: white;
+  background: var(--primary-color);
+  color: var(--secondary-color);
+  transition: var(--transition);
 }
 
 header .logo {
@@ -27,10 +54,9 @@ header .logo {
 }
 
 header .logo span {
-  color: #ffffff;
+  color: var(--secondary-color);
 }
 
-/* Logo di sebelah tulisan FootballPress */
 header .logo img {
   width: 28px;
   height: 28px;
@@ -38,16 +64,22 @@ header .logo img {
   vertical-align: middle;
 }
 
-/* --- Search Bar dengan ikon --- */
+/* Search Bar */
 .search-bar {
   display: flex;
   align-items: center;
-  background: #fff;
+  background: var(--secondary-color);
   border-radius: 3px;
   padding: 0 5px;
   border: 1px solid #ccc;
-  width: 230px; /* sesuaikan panjang sesuai gambar */
+  width: 230px;
   height: 26px;
+  transition: var(--transition);
+}
+
+body.dark-mode .search-bar {
+  background: #333;
+  border-color: #555;
 }
 
 .search-bar input {
@@ -57,7 +89,11 @@ header .logo img {
   background: transparent;
   padding: 0 5px;
   font-size: 0.85rem;
-  color: #333;
+  color: var(--text-light);
+}
+
+body.dark-mode .search-bar input {
+  color: var(--text-dark);
 }
 
 .search-bar input::placeholder {
@@ -72,18 +108,47 @@ header .logo img {
   opacity: 0.6;
 }
 
+body.dark-mode .search-bar .search-icon {
+  filter: brightness(0) invert(1);
+}
 
-nav a {
-  color: white;
+nav a, nav button {
+  color: var(--secondary-color);
   margin-left: 20px;
   text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
 }
 
 nav a:hover {
   text-decoration: underline;
 }
 
-/* Layout utama */
+#toggleTheme {
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-right: 15px;
+  transition: var(--transition);
+}
+
+#toggleTheme:hover {
+  background-color: #ddd;
+}
+
+body.dark-mode #toggleTheme {
+  background-color: #333;
+  color: var(--secondary-color);
+}
+
+/* ====== MAIN CONTENT ====== */
 main {
   flex: 1;
 }
@@ -95,19 +160,28 @@ main {
   padding: 30px;
 }
 
-/* Card */
+/* Card Styles */
 .card {
-  background: white;
+  background: var(--card-light);
   padding: 20px;
   border-radius: 15px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  transition: all 0.3s ease;
+  transition: var(--transition);
+}
+
+body.dark-mode .card {
+  background: var(--card-dark);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
 
 .card h2 {
   margin-bottom: 10px;
   font-size: 1.2rem;
-  color: #333;
+  color: var(--text-light);
+}
+
+body.dark-mode .card h2 {
+  color: var(--text-dark);
 }
 
 .card span {
@@ -116,7 +190,11 @@ main {
   color: #666;
 }
 
-/* Hasil pertandingan */
+body.dark-mode .card span {
+  color: #ccc;
+}
+
+/* Match Results */
 .match {
   display: flex;
   justify-content: space-between;
@@ -126,13 +204,23 @@ main {
   border-radius: 10px;
   background: #fafafa;
   margin-bottom: 10px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+body.dark-mode .match {
+  background: #333;
+  border-color: #555;
 }
 
 .match:hover {
   transform: translateY(-4px);
   box-shadow: 0 5px 15px rgba(0,0,0,0.15);
   background-color: #fff;
+}
+
+body.dark-mode .match:hover {
+  background-color: #3a3a3a;
 }
 
 .team {
@@ -158,7 +246,7 @@ main {
 .klasemen {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* 🔥 dari 'center' jadi 'flex-start' supaya rata kiri */
+  align-items: flex-start;
 }
 
 table {
@@ -176,8 +264,16 @@ th {
   color: white;
 }
 
+body.dark-mode th {
+  background: #222;
+}
+
 tr:nth-child(even) {
   background: #f3f3f3;
+}
+
+body.dark-mode tr:nth-child(even) {
+  background: #333;
 }
 
 td img {
@@ -187,14 +283,13 @@ td img {
   vertical-align: middle;
 }
 
-/* Kolom Klub rata kiri */
 .klasemen table th:nth-child(2),
 .klasemen table td:nth-child(2) {
   text-align: left;
   padding-left: 14px;
 }
 
-/* Pemimpin statistik */
+/* Player Stats */
 .player {
   display: flex;
   align-items: center;
@@ -203,6 +298,20 @@ td img {
   background: #f8f8f8;
   padding: 8px 12px;
   border-radius: 10px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+body.dark-mode .player {
+  background: #333;
+}
+
+.player:hover {
+  background: #e3f2fd;
+}
+
+body.dark-mode .player:hover {
+  background: #444;
 }
 
 .player img {
@@ -212,16 +321,33 @@ td img {
   object-fit: cover;
 }
 
-/* Footer */
+.gol-pemain {
+  text-align: center;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  font-size: 1.1em;
+  color: var(--text-light);
+  font-weight: bold;
+  border-bottom: 2px solid #ddd;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+body.dark-mode .gol-pemain {
+  color: var(--text-dark);
+  border-bottom-color: #666;
+}
+
+/* ====== FOOTER ====== */
 footer {
-  background: #111;
-  color: white;
+  background: var(--primary-color);
+  color: var(--secondary-color);
   font-size: 0.9rem;
   margin-top: auto;
   padding: 15px 20px;
+  transition: var(--transition);
 }
 
-/* --- Footer logo sejajar --- */
 .footer-content {
   display: flex;
   justify-content: center;
@@ -232,6 +358,22 @@ footer {
 .footer-content p {
   margin: 0;
   display: inline-block;
+}
+
+.footer-content button {
+  margin-left: 10px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #444;
+  color: white;
+  transition: var(--transition);
+}
+
+.footer-content button:hover {
+  transform: scale(1.05);
+  background-color: #666;
 }
 
 .brand {
@@ -247,52 +389,202 @@ footer {
   object-fit: contain;
 }
 
-/* Responsif */
-@media (max-width: 900px) {
-  .container {
-    padding: 20px;
-  }
-
-  .match {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .team {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .score {
-    width: auto;
-  }
-
-  table {
-    width: 100%;
-  }
-
-  .footer-content {
-    flex-direction: column;
-    gap: 5px;
-  }
+/* ====== TOAST NOTIFICATION ====== */
+#toast {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  left: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(100px);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 9999;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  max-width: 400px;
+  margin: 0 auto;
+  word-wrap: break-word;
+  white-space: normal;
+  line-height: 1.4;
+  text-align: center;
 }
-/* ======================
-   REGISTER PAGE STYLE
-====================== */
+
+#toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#toast.success {
+  background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+}
+
+#toast.error {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+}
+
+#toast.warning {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+}
+
+#toast.info {
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+#toast::before {
+  content: "💬";
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+#toast.success::before { content: "✅"; }
+#toast.error::before { content: "❌"; }
+#toast.warning::before { content: "⚠️"; }
+#toast.info::before { content: "ℹ️"; }
+
+/* ====== CONTEXT MENU ====== */
+.context-menu {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 5px 0;
+  min-width: 180px;
+}
+
+body.dark-mode .context-menu {
+  background: #333;
+  border-color: #555;
+  color: white;
+}
+
+.context-menu button {
+  display: block;
+  width: 100%;
+  padding: 8px 15px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+  color: inherit;
+}
+
+.context-menu button:hover {
+  background-color: #f0f0f0;
+}
+
+body.dark-mode .context-menu button:hover {
+  background-color: #444;
+}
+
+/* ====== KEYBOARD HINT ====== */
+.keyboard-hint {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  z-index: 1000;
+  transition: opacity 0.5s ease-in-out;
+  font-family: 'Courier New', monospace;
+  border: 1px solid #555;
+}
+
+.keyboard-hint:hover {
+  opacity: 1 !important;
+}
+
+/* ====== MODAL POPUP ====== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: var(--card-light);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+}
+
+body.dark-mode .modal-content {
+  background: var(--card-dark);
+}
+
+.modal h3 {
+  margin-bottom: 15px;
+  color: var(--text-light);
+}
+
+body.dark-mode .modal h3 {
+  color: var(--text-dark);
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.modal-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.modal-btn.confirm {
+  background: #4CAF50;
+  color: white;
+}
+
+.modal-btn.cancel {
+  background: #f44336;
+  color: white;
+}
+
+.modal-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* ====== AUTH PAGES ====== */
 .auth-page {
-  background-color: #d9d9d9;
+  background-color: var(--bg-light);
 }
 
-/* Form container */
 .form-container {
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 50px 20px;
+  min-height: 80vh;
 }
 
-/* Register form */
-.register-form {
+.register-form, .login-form {
   background: #e0e0e0;
   padding: 40px 50px;
   border-radius: 10px;
@@ -303,13 +595,22 @@ footer {
   gap: 18px;
 }
 
-.register-form h2 {
-  text-align: left;
-  margin-bottom: 10px;
-  color: #222;
+body.dark-mode .register-form,
+body.dark-mode .login-form {
+  background: #333;
 }
 
-/* Input box dengan ikon */
+.register-form h2, .login-form h2 {
+  text-align: left;
+  margin-bottom: 10px;
+  color: var(--text-light);
+}
+
+body.dark-mode .register-form h2,
+body.dark-mode .login-form h2 {
+  color: var(--text-dark);
+}
+
 .input-box {
   position: relative;
   display: flex;
@@ -335,8 +636,12 @@ footer {
   font-family: "Poppins", sans-serif;
 }
 
-/* Tombol Register */
-.btn-register {
+body.dark-mode .input-box input {
+  background: #444;
+  color: var(--text-dark);
+}
+
+.btn-register, .login-form button {
   margin-top: 10px;
   background: #000;
   color: white;
@@ -348,187 +653,123 @@ footer {
   transition: 0.3s;
 }
 
-.btn-register:hover {
+.btn-register:hover, .login-form button:hover {
   background: #333;
 }
 
-/* Text bawah form */
-.register-form p {
+.register-form p, .login-form p {
   text-align: center;
   font-size: 0.9rem;
-  color: #333;
+  color: var(--text-light);
 }
 
-.register-form a {
+body.dark-mode .register-form p,
+body.dark-mode .login-form p {
+  color: var(--text-dark);
+}
+
+.register-form a, .login-form a {
   color: #000;
   text-decoration: none;
   font-weight: 600;
 }
 
-.register-form a:hover {
+body.dark-mode .register-form a,
+body.dark-mode .login-form a {
+  color: var(--secondary-color);
+}
+
+.register-form a:hover, .login-form a:hover {
   text-decoration: underline;
-}
-
-/* --- Search Bar dengan ikon --- */
-.search-bar {
-  position: relative;
-  width: 280px;
-}
-
-.search-bar input {
-  width: 100%;
-  padding: 6px 35px 6px 10px;
-  border-radius: 20px;
-  border: none;
-  outline: none;
-}
-
-.search-bar .search-icon {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 18px;
-  height: 18px;
-  opacity: 0.7;
-  cursor: pointer;
-}
-footer {
-  background: #111;
-  color: white;
-  font-size: 0.9rem;
-  margin-top: auto;
-  padding: 15px 20px;
-}
-
-.footer-content {
-  display: flex;
-  justify-content: center; /* agar teks di tengah */
-  align-items: center;
-  text-align: center; /* agar teks di tengah juga */
-}
-/* ======================
-   LOGIN PAGE STYLE
-====================== */
-.login-form {
-  background: #e0e0e0;
-  padding: 40px 50px;
-  border-radius: 10px;
-  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
-  width: 350px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.login-form h2 {
-  text-align: left;
-  margin-bottom: 10px;
-  color: #222;
-}
-
-.login-form .input-box {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.login-form .input-box img {
-  position: absolute;
-  left: 10px;
-  width: 22px;
-  height: 22px;
-  opacity: 0.7;
-}
-
-.login-form .input-box input {
-  width: 100%;
-  padding: 10px 10px 10px 40px;
-  border: none;
-  border-radius: 5px;
-  background: #fff;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
-  outline: none;
-  font-family: "Poppins", sans-serif;
 }
 
 .login-form .forgot {
   text-align: right;
   font-size: 0.85rem;
-  color: #333;
+  color: var(--text-light);
   text-decoration: none;
   margin-top: -5px;
+}
+
+body.dark-mode .login-form .forgot {
+  color: var(--text-dark);
 }
 
 .login-form .forgot:hover {
   text-decoration: underline;
 }
 
-.login-form button {
-  margin-top: 10px;
-  background: #000;
-  color: white;
-  border: none;
-  border-radius: 20px;
-  padding: 10px 0;
-  cursor: pointer;
-  font-weight: 600;
-  transition: 0.3s;
+/* ====== RESPONSIVE DESIGN ====== */
+@media (max-width: 900px) {
+  .container {
+    padding: 20px;
+  }
+
+  .match {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .team {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .score {
+    width: auto;
+    margin: 10px 0;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  nav a, nav button {
+    margin-left: 0;
+  }
 }
 
-.login-form button:hover {
-  background: #333;
-}
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
 
-.login-form p {
-  text-align: center;
-  font-size: 0.9rem;
-  color: #333;
-}
+  .card {
+    padding: 15px;
+  }
 
-.login-form a {
-  color: #000;
-  text-decoration: none;
-  font-weight: 600;
-}
+  .keyboard-hint {
+    display: none;
+  }
 
-.login-form a:hover {
-  text-decoration: underline;
-}
-.logo-img {
-  width: 30px;
-  height: 30px;
-  vertical-align: middle;
-  margin-right: 8px;
-}
+  #toast {
+    left: 5px;
+    right: 5px;
+    bottom: 60px;
+    font-size: 12px;
+    padding: 12px 14px;
+  }
 
-/* Gambar tim di hasil pertandingan */
-.team-logo {
-  width: 30px;
-  height: 30px;
-  border-radius: 5px;
-}
-
-/* Gambar kecil di tabel klasemen */
-.table-logo {
-  width: 22px;
-  height: 22px;
-  vertical-align: middle;
-  margin-right: 6px;
-}
-
-/* Gambar pemain di statistik */
-.player-photo {
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  margin-right: 10px;
-}
-
-/* Gambar highlight */
-.highlight-img {
-  width: 90px;
-  height: 60px;
-  border-radius: 6px;
-  object-fit: cover;
+  .register-form, .login-form {
+    width: 90%;
+    padding: 30px 25px;
+  }
 }
